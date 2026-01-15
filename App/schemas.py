@@ -1,5 +1,20 @@
 from pydantic import BaseModel
+from typing import List
 
+
+class ProductResponse(BaseModel):
+    id: int
+    name: str
+    price: float
+
+    model_config = {
+        "from_attributes": True
+    }
+class PaginatedResponse(BaseModel):
+    total: int
+    skip: int
+    limit: int
+    data: List[ProductResponse]
 class UserCreate(BaseModel):
     email: str
     password: str
@@ -32,7 +47,7 @@ class CategoryResponse(CategoryCreate):
         from_attributes = True
 
 class OrderCreate(BaseModel):
-    pass
+    quantity: int
 
 class OrderResponse(BaseModel):
     id: int
